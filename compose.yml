@@ -9,9 +9,9 @@ services:
       - data:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "lab", "-d", "events"]
-      interval: 3s
-      timeout: 3s
-      retries: 30
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
   backend:
     image: ghcr.io/nelkor/kazan-events:latest
