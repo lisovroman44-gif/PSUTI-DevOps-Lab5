@@ -1,0 +1,33 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fa;color:#182942;font:16px system-ui,sans-serif}
+main,header div{width:min(1120px,92%);margin:auto}
+header{background:#142743;color:white;padding:20px 0;font-size:19px;font-weight:650}
+i{font-style:normal;color:#5ae4cd;margin-right:8px}
+small{float:right;font-size:13px;font-weight:400;color:#c6d4ef;line-height:26px}
+h1{font-size:clamp(26px,4vw,38px);letter-spacing:-.04em;margin:38px 0 6px}
+p{color:#536580;margin:0 0 24px}
+form,article,.detail{border:1px solid #dde4ef;background:white;border-radius:18px;padding:22px}
+form,section{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:20px}
+form{align-items:end}
+label,h2,th{font-size:14px;font-weight:600;color:#50617a}
+label{flex:1 1 165px}
+input,select,button{font:inherit;color:#182942;background:white;border:1px solid #cdd6e3;border-radius:9px;padding:0 12px;height:44px;width:100%;margin-top:8px}
+button{width:auto;flex:1 1 140px;background:#3159cf;color:white;cursor:pointer;border:none;font-weight:600}
+button:hover{background:#2548ae}
+article{flex:1 1 370px;min-width:0;--tone:#385edf}
+article+article{--tone:#008778}
+h2{margin:0 0 8px}
+article h2:before{content:'';display:inline-block;background:var(--tone);width:10px;height:10px;border-radius:50%;margin-right:8px}
+strong{font-size:32px;letter-spacing:-.03em}
+.bars{display:flex;height:170px;align-items:end;gap:2px;margin:26px 0 8px;background:repeating-linear-gradient(#e6ebf3 0 1px,transparent 1px 25%);border-bottom:1px solid #cad4e4}
+.bar{flex:1;height:100%;display:flex;justify-content:center;align-items:end}
+.bar b{width:100%;max-width:50px;border-radius:4px 4px 0 0;background:var(--tone)}
+.bar:hover b,.bar:focus b{opacity:.65}
+.plot,.detail{overflow:auto}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:#526681}
+.detail{margin-bottom:40px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}
+td,th{text-align:right;padding:13px 8px;border-bottom:1px solid #edf0f5}
+td:first-child,th:first-child{text-align:left}
+tr:hover{background:#f4f8fc}
+@media(max-width:540px){small{display:none}form,article,.detail{padding:14px}label,button{flex-basis:100%}form{gap:10px}td,th{font-size:12px;padding:10px 4px}}

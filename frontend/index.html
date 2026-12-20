@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бронирования · Казанские события</title>
+<link rel="stylesheet" href="style.css">
+<header><div><i>◩</i> Казанские события <small>Казань • МСК</small></div></header>
+<main>
+<h1>Динамика бронирований</h1>
+<p>Подтверждённые бронирования и выручка по дате создания</p>
+<form>
+<label>С<input type="date" min="1900-01-01" max="2100-12-31" required name="start"></label>
+<label>По включительно<input type="date" min="1900-01-01" max="2100-12-31" required name="end"></label>
+<label>Группировка<select name="step"><option value="day">По дням</option><option value="week">По неделям</option><option value="month">По месяцам</option></select></label>
+<button>Показать</button>
+</form>
+<p role="status"></p>
+<div id="results" hidden>
+<section>
+<article><h2>Подтверждённые бронирования</h2><strong></strong><div class="plot"></div></article>
+<article><h2>Выручка</h2><strong></strong><div class="plot"></div></article>
+</section>
+<div class="detail"><h2>Данные за период</h2>
+<table><thead><tr><th>Период</th><th>Бронирования</th><th>Выручка</th></tr></thead><tbody></tbody></table></div>
+</div>
+</main>
+<script src="app.js"></script>
+</html>

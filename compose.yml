@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgis/postgis:17-3.6-alpine
+    environment:
+      POSTGRES_DB: events
+      POSTGRES_USER: lab
+      POSTGRES_PASSWORD: ${LAB_PASSWORD:-local_demo}
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "lab", "-d", "events"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  backend:
+    image: ghcr.io/nelkor/kazan-events:latest
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PG_HOST: db
+      PG_DB_NAME: events
+      PG_USER_NAME: lab
+      PG_USER_PASSWORD: ${LAB_PASSWORD:-local_demo}
+      SEED_MODE: sample
+
+  frontend:
+    image: nginx:alpine
+    depends_on:
+      - backend
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+
+volumes:
+  data:
